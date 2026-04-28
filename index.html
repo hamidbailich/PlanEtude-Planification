@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PlanEtude — Planificateur d'apprentissage</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">📚 PlanÉtude</div>
+    <nav>
+      <button class="nav-btn active" data-view="dashboard">Tableau de bord</button>
+      <button class="nav-btn" data-view="objectives">Objectifs</button>
+      <button class="nav-btn" data-view="planning">Planning</button>
+      <button class="nav-btn" data-view="progress">Progression</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- VUE : TABLEAU DE BORD -->
+    <section id="view-dashboard" class="view active">
+      <h1>Bonjour 👋</h1>
+      <p class="subtitle">Voici un aperçu de ta semaine</p>
+
+      <div class="cards-grid">
+        <div class="card stat-card">
+          <span class="stat-number" id="stat-objectives">0</span>
+          <span class="stat-label">Objectifs actifs</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-number" id="stat-tasks-done">0</span>
+          <span class="stat-label">Tâches complétées</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-number" id="stat-tasks-total">0</span>
+          <span class="stat-label">Tâches totales</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-number" id="stat-progress">0%</span>
+          <span class="stat-label">Progression globale</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Tâches du jour</h2>
+        <ul id="today-tasks" class="task-list">
+          <li class="empty-state">Aucune tâche planifiée aujourd'hui.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Progression par objectif</h2>
+        <div id="dashboard-progress-list"></div>
+      </div>
+    </section>
+
+    <!-- VUE : OBJECTIFS -->
+    <section id="view-objectives" class="view">
+      <h1>Mes objectifs d'apprentissage</h1>
+      <p class="subtitle">Définis ce que tu veux apprendre et découpe-le en tâches concrètes.</p>
+
+      <div class="card">
+        <h2>Ajouter un objectif</h2>
+        <form id="objective-form">
+          <div class="form-row">
+            <input type="text" id="obj-title" placeholder="Ex : Maîtriser les intégrales" required />
+            <input type="text" id="obj-subject" placeholder="Matière (ex : Maths)" />
+            <input type="date" id="obj-deadline" />
+            <button type="submit" class="btn-primary">Ajouter</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="objectives-list"></div>
+    </section>
+
+    <!-- VUE : PLANNING -->
+    <section id="view-planning" class="view">
+      <h1>Planning hebdomadaire</h1>
+      <p class="subtitle">Organise tes tâches sur la semaine.</p>
+
+      <div class="week-nav">
+        <button id="prev-week" class="btn-secondary">← Semaine précédente</button>
+        <span id="week-label"></span>
+        <button id="next-week" class="btn-secondary">Semaine suivante →</button>
+      </div>
+
+      <div id="week-grid" class="week-grid"></div>
+    </section>
+
+    <!-- VUE : PROGRESSION -->
+    <section id="view-progress" class="view">
+      <h1>Ma progression</h1>
+      <p class="subtitle">Suis l'avancement de chaque objectif.</p>
+      <div id="progress-list"></div>
+    </section>
+
+  </main>
+
+  <!-- MODAL : Ajouter une tâche -->
+  <div id="modal-task" class="modal hidden">
+    <div class="modal-content">
+      <h2>Ajouter une tâche</h2>
+      <form id="task-form">
+        <label>Titre de la tâche</label>
+        <input type="text" id="task-title" placeholder="Ex : Faire les exercices p.45" required />
+
+        <label>Objectif associé</label>
+        <select id="task-objective"></select>
+
+        <label>Jour planifié</label>
+        <input type="date" id="task-date" />
+
+        <label>Durée estimée (minutes)</label>
+        <input type="number" id="task-duration" min="5" step="5" placeholder="30" />
+
+        <div class="modal-actions">
+          <button type="button" id="modal-cancel" class="btn-secondary">Annuler</button>
+          <button type="submit" class="btn-primary">Ajouter la tâche</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="modal-overlay" class="modal-overlay hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
